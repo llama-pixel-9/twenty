@@ -31,6 +31,10 @@ const isAuthEnabledOrThrow = (
   if (provider === AuthProviderEnum.SSO) {
     return true;
   }
+  // Switched on for the whole server by AUTH_OPEN_ID_ENABLED, with no per-workspace flag.
+  if (provider === AuthProviderEnum.OpenId) {
+    return true;
+  }
 
   throw exceptionToThrowCustom;
 };

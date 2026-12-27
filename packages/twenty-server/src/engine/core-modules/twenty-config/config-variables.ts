@@ -182,6 +182,55 @@ export class ConfigVariables {
   AUTH_GOOGLE_APIS_CALLBACK_URL: string;
 
   @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.SERVER_CONFIG,
+    description:
+      'Enable sign-in through one OpenID Connect provider for the whole server',
+    type: ConfigVariableType.BOOLEAN,
+  })
+  @IsOptional()
+  AUTH_OPEN_ID_ENABLED = false;
+
+  @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.SERVER_CONFIG,
+    isSensitive: false,
+    description:
+      'Issuer URL of the OpenID Connect provider (its discovery document is read from here)',
+    type: ConfigVariableType.STRING,
+  })
+  @IsUrl({ require_tld: false, require_protocol: true })
+  @ValidateIf((env) => env.AUTH_OPEN_ID_ENABLED)
+  AUTH_OPEN_ID_ISSUER_URL: string;
+
+  @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.SERVER_CONFIG,
+    isSensitive: false,
+    description: 'Client ID registered with the OpenID Connect provider',
+    type: ConfigVariableType.STRING,
+  })
+  @ValidateIf((env) => env.AUTH_OPEN_ID_ENABLED)
+  AUTH_OPEN_ID_CLIENT_ID: string;
+
+  @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.SERVER_CONFIG,
+    isSensitive: true,
+    description: 'Client secret registered with the OpenID Connect provider',
+    type: ConfigVariableType.STRING,
+  })
+  @ValidateIf((env) => env.AUTH_OPEN_ID_ENABLED)
+  AUTH_OPEN_ID_CLIENT_SECRET: string;
+
+  @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.SERVER_CONFIG,
+    isSensitive: false,
+    description:
+      'Callback URL for OpenID Connect sign-in: <SERVER_URL>/auth/open-id/redirect',
+    type: ConfigVariableType.STRING,
+  })
+  @IsUrl({ require_tld: false, require_protocol: true })
+  @ValidateIf((env) => env.AUTH_OPEN_ID_ENABLED)
+  AUTH_OPEN_ID_CALLBACK_URL: string;
+
+  @ConfigVariablesMetadata({
     group: ConfigVariablesGroup.GOOGLE_AUTH,
     description: 'Enable or disable Google Single Sign-On (SSO)',
     type: ConfigVariableType.BOOLEAN,

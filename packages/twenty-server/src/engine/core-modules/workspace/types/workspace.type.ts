@@ -3,5 +3,6 @@ export enum AuthProviderEnum {
   Microsoft = 'microsoft',
   Password = 'password',
   SSO = 'sso',
+  OpenId = 'open-id',
   Impersonation = 'impersonation',
 }

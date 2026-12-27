@@ -47,6 +47,7 @@ import { type WorkspaceInviteHashValidDTO } from 'src/engine/core-modules/auth/d
 import { AuthSsoService } from 'src/engine/core-modules/auth/services/auth-sso.service';
 import { CreateSsoConnectedAccountService } from 'src/engine/core-modules/auth/services/create-sso-connected-account.service';
 import { SignInUpService } from 'src/engine/core-modules/auth/services/sign-in-up.service';
+import { type OpenIdLoginUser } from 'src/engine/core-modules/auth/services/open-id-login.service';
 import { type GoogleRequest } from 'src/engine/core-modules/auth/strategies/google.auth.strategy';
 import { type MicrosoftRequest } from 'src/engine/core-modules/auth/strategies/microsoft.auth.strategy';
 import { AccessTokenService } from 'src/engine/core-modules/auth/token/services/access-token.service';
@@ -1187,8 +1188,11 @@ export class AuthService {
       locale,
       returnToPath,
       action,
-    }: MicrosoftRequest['user'] | GoogleRequest['user'],
-    authProvider: AuthProviderEnum.Google | AuthProviderEnum.Microsoft,
+    }: MicrosoftRequest['user'] | GoogleRequest['user'] | OpenIdLoginUser,
+    authProvider:
+      | AuthProviderEnum.Google
+      | AuthProviderEnum.Microsoft
+      | AuthProviderEnum.OpenId,
   ): Promise<string> {
     const email = rawEmail.toLowerCase();
 
@@ -1319,7 +1323,8 @@ export class AuthService {
     authProvider:
       | AuthProviderEnum.Google
       | AuthProviderEnum.Microsoft
-      | AuthProviderEnum.SSO;
+      | AuthProviderEnum.SSO
+      | AuthProviderEnum.OpenId;
     oidcTokenClaims?: Record<string, unknown>;
     connectedAccountProvider?: ConnectedAccountProvider;
   }): Promise<void> {
@@ -1345,7 +1350,8 @@ export class AuthService {
     authProvider:
       | AuthProviderEnum.Google
       | AuthProviderEnum.Microsoft
-      | AuthProviderEnum.SSO,
+      | AuthProviderEnum.SSO
+      | AuthProviderEnum.OpenId,
   ): ConnectedAccountProvider {
     switch (authProvider) {
       case AuthProviderEnum.Google:
@@ -1353,6 +1359,7 @@ export class AuthService {
       case AuthProviderEnum.Microsoft:
         return ConnectedAccountProvider.MICROSOFT;
       case AuthProviderEnum.SSO:
+      case AuthProviderEnum.OpenId:
         return ConnectedAccountProvider.OIDC;
       default:
         throw new Error(

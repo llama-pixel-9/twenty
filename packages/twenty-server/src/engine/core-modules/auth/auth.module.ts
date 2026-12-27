@@ -15,6 +15,8 @@ import { ConnectionProviderModule } from 'src/engine/core-modules/application/co
 import { ApplicationConnectionsModule } from 'src/engine/core-modules/application/connection-provider/connections/application-connections.module';
 import { GoogleAPIsAuthController } from 'src/engine/core-modules/auth/controllers/google-apis-auth.controller';
 import { GoogleAuthController } from 'src/engine/core-modules/auth/controllers/google-auth.controller';
+import { OpenIdAuthController } from 'src/engine/core-modules/auth/controllers/open-id-auth.controller';
+import { OpenIdLoginService } from 'src/engine/core-modules/auth/services/open-id-login.service';
 import { MicrosoftAPIsAuthController } from 'src/engine/core-modules/auth/controllers/microsoft-apis-auth.controller';
 import { MicrosoftAuthController } from 'src/engine/core-modules/auth/controllers/microsoft-auth.controller';
 import { OAuthPropagatorController } from 'src/engine/core-modules/auth/controllers/oauth-propagator.controller';
@@ -135,6 +137,7 @@ import { AuthService } from './services/auth.service';
   ],
   controllers: [
     GoogleAuthController,
+    OpenIdAuthController,
     MicrosoftAuthController,
     GoogleAPIsAuthController,
     MicrosoftAPIsAuthController,
@@ -144,6 +147,7 @@ import { AuthService } from './services/auth.service';
     ConnectionProviderCustomController,
   ],
   providers: [
+    OpenIdLoginService,
     SignInUpService,
     ConnectionProviderFlowRedirectService,
     AuthService,
